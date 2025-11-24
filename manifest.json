@@ -1,0 +1,82 @@
+{
+    "name": "LifeOS - Personal Operating System",
+    "short_name": "LifeOS",
+    "description": "Tu sistema operativo personal para gestión de conocimiento, salud, finanzas y trading",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0f0f12",
+    "theme_color": "#6366f1",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "assets/icons/icon-72.png",
+            "sizes": "72x72",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-96.png",
+            "sizes": "96x96",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-128.png",
+            "sizes": "128x128",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-144.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-152.png",
+            "sizes": "152x152",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/icons/icon-384.png",
+            "sizes": "384x384",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["productivity", "lifestyle", "finance"],
+    "screenshots": [
+        {
+            "src": "assets/screenshots/dashboard.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Dashboard principal"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Nueva Nota",
+            "short_name": "Nota",
+            "description": "Crear una nueva nota",
+            "url": "/?action=new-note",
+            "icons": [{ "src": "assets/icons/note.png", "sizes": "96x96" }]
+        },
+        {
+            "name": "Dashboard",
+            "short_name": "Home",
+            "description": "Ir al dashboard",
+            "url": "/",
+            "icons": [{ "src": "assets/icons/dashboard.png", "sizes": "96x96" }]
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}
