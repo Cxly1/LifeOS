@@ -107,17 +107,65 @@
 .panel-content { flex: 1; overflow: auto; padding: var(--space-4); }
 
 /* Mobile Menu Overlay */
-.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: calc(var(--z-modal) - 1); backdrop-filter: blur(4px); }
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 9998; backdrop-filter: blur(4px); }
 .sidebar-overlay.active { display: block; }
+
+/* Mobile close button - hidden by default */
+.mobile-close-sidebar { 
+    display: none; 
+    width: 36px; 
+    height: 36px; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: var(--radius-md); 
+    color: var(--text-secondary); 
+    background: var(--bg-hover);
+    margin-left: auto;
+}
+.mobile-close-sidebar:hover { background: var(--error-bg); color: var(--error); }
+
+/* Mobile menu toggle in topbar */
+.mobile-menu-toggle { 
+    display: none; 
+    width: 40px; 
+    height: 40px; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: var(--radius-md); 
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    margin-right: var(--space-2);
+}
+.mobile-menu-toggle:hover { background: var(--bg-hover); color: var(--text-primary); }
 
 /* Responsive - Tablet */
 @media (max-width: 1024px) {
-    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; z-index: var(--z-modal); transform: translateX(-100%); width: 280px; }
-    .sidebar.open { transform: translateX(0); box-shadow: 4px 0 30px rgba(0, 0, 0, 0.3); }
-    .mobile-menu-toggle { display: flex; }
+    .sidebar { 
+        position: fixed; 
+        left: 0; 
+        top: 0; 
+        bottom: 0; 
+        z-index: 9999; 
+        transform: translateX(-100%); 
+        width: 280px; 
+        transition: transform 0.3s ease;
+    }
+    .sidebar.open { 
+        transform: translateX(0) !important; 
+        box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5);
+        pointer-events: auto;
+    }
+    .sidebar:not(.open) {
+        transform: translateX(-100%) !important;
+        pointer-events: none;
+    }
+    .sidebar .sidebar-toggle { display: none; }
+    .sidebar .mobile-close-sidebar { display: flex; }
+    .mobile-menu-toggle { display: flex !important; }
     .right-panel { position: fixed; right: 0; top: 0; bottom: 0; z-index: var(--z-modal); transform: translateX(100%); }
     .right-panel:not(.hidden) { transform: translateX(0); }
-    .content-area { padding: var(--space-4); }
+    .content-area { padding: var(--space-4); margin-left: 0 !important; }
+    .app-layout { grid-template-columns: 1fr !important; }
 }
 
 /* Responsive - Mobile */

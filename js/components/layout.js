@@ -10,12 +10,23 @@ export function renderSidebar() {
     const user = store.get('user.profile');
     const currentView = store.get('app.currentView');
 
+    // Create overlay for mobile if it doesn't exist
+    if (!document.getElementById('sidebar-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.id = 'sidebar-overlay';
+        overlay.className = 'sidebar-overlay';
+        document.body.appendChild(overlay);
+    }
+
     const isCollapsed = store.get('ui.sidebarCollapsed');
     sidebar.innerHTML = `
         <div class="sidebar-header">
             <div class="logo"><i data-lucide="orbit"></i><span>LifeOS</span></div>
             <button class="sidebar-toggle" id="sidebar-toggle" title="${isCollapsed ? 'Expandir' : 'Colapsar'}">
                 <i data-lucide="${isCollapsed ? 'panel-right-close' : 'panel-left-close'}"></i>
+            </button>
+            <button class="mobile-close-sidebar" id="mobile-close-sidebar">
+                <i data-lucide="x"></i>
             </button>
         </div>
         <div class="sidebar-search">
@@ -86,14 +97,41 @@ function navItem(view, icon, label, currentView) {
     return `<li class="nav-item ${currentView === view ? 'active' : ''}" data-view="${view}"><i data-lucide="${icon}"></i><span>${label}</span></li>`;
 }
 
+// Function to close mobile sidebar
+function closeMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar?.classList.remove('open');
+    overlay?.classList.remove('active');
+}
+
+// Function to open mobile sidebar
+window.openMobileSidebar = function() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar?.classList.add('open');
+    overlay?.classList.add('active');
+};
+
 export function setupSidebarListeners() {
     document.querySelectorAll('.nav-item[data-view]').forEach(item => {
         item.addEventListener('click', () => {
             document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
             item.classList.add('active');
             actions.setView(item.dataset.view);
+            // Close sidebar on mobile after selecting
+            if (window.innerWidth <= 1024) {
+                closeMobileSidebar();
+            }
         });
     });
+    
+    // Mobile close button
+    document.getElementById('mobile-close-sidebar')?.addEventListener('click', closeMobileSidebar);
+    
+    // Overlay click to close
+    document.getElementById('sidebar-overlay')?.addEventListener('click', closeMobileSidebar);
+    
     document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
         actions.toggleSidebar();
         const sidebar = document.getElementById('sidebar');
@@ -149,9 +187,11 @@ function setupTopBarListeners() {
     // Quick add button
     document.getElementById('quick-add-btn')?.addEventListener('click', () => showQuickAddModal());
     
-    // Mobile menu
+    // Mobile menu - use global function
     document.getElementById('mobile-menu')?.addEventListener('click', () => {
-        document.getElementById('sidebar')?.classList.toggle('open');
+        if (window.openMobileSidebar) {
+            window.openMobileSidebar();
+        }
     });
     
     // View switcher buttons

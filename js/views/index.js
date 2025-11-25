@@ -1325,6 +1325,26 @@ export function setupIntegrationsListeners() {
     // Check proxy status on load
     const proxyStatusEl = document.getElementById('proxy-status');
     if (proxyStatusEl) {
+        // Check if running on GitHub Pages or other hosted environment
+        const isHosted = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+        
+        if (isHosted) {
+            // Show message for web users
+            proxyStatusEl.style.background = 'var(--warning-bg)';
+            proxyStatusEl.style.color = 'var(--warning)';
+            proxyStatusEl.innerHTML = '<i data-lucide="monitor" style="width: 16px; height: 16px;"></i><span>Moodle solo disponible en versión de escritorio. <a href="https://github.com/Cxly1/LifeOS" target="_blank" style="color: var(--primary); text-decoration: underline;">Descarga el código</a> y ejecuta localmente.</span>';
+            if (window.lucide) lucide.createIcons();
+            
+            // Disable the connect button
+            const connectBtn = document.getElementById('moodle-connect');
+            if (connectBtn) {
+                connectBtn.disabled = true;
+                connectBtn.style.opacity = '0.5';
+                connectBtn.style.cursor = 'not-allowed';
+            }
+            return;
+        }
+        
         fetch('http://localhost:3001/health', { signal: AbortSignal.timeout(2000) })
             .then(r => r.ok)
             .then(ok => {
